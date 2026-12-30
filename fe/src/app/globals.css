@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Màu, cỡ chữ và bo góc lấy từ DESIGN.md. Tailwind tự tạo class từ tên biến:
+   --color-primary cho ra bg-primary, text-primary, border-primary. */
+@theme {
+  --color-primary: #00916e;
+  --color-primary-deep: #00694f;
+  --color-primary-deep-hover: #00523e;
+  --color-primary-tint: #d9efe8;
+  --color-accent: #ffcf00;
+  --color-accent-hover: #f2be00;
+  --color-heading: #00523e;
+  --color-ink: #12332a;
+  --color-ink-muted: #4f655d;
+  --color-border-input: #8c7568;
+  --color-hairline: #dce7e2;
+  --color-error: #b3261e;
+
+  --radius-input: 8px;
+  --radius-card: 20px;
+  --radius-block-mobile: 48px;
+  --radius-block: 64px;
+
+  /* Thời lượng chuyển động, để dành cho lúc bạn tự viết hiệu ứng */
+  --dur-state: 120ms;
+  --dur-enter: 240ms;
+  --dur-exit: 160ms;
+}
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  a[href],
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary-deep);
+    outline-offset: 2px;
+  }
+}

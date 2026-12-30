@@ -1,0 +1,26 @@
+# Mật khẩu và cấu hình riêng của máy
+.env
+.env.*
+!.env.example
+
+# File sinh ra khi build
+target/
+node_modules/
+.next/
+*.tsbuildinfo
+
+# Cài đặt riêng của IDE và hệ điều hành
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# File zip gốc tải từ Spring Initializr
+*.zip
+
+# Bản lưu .git cũ của fe (chỉ có commit mẫu của Next.js)
+.fe-git-backup/
+
+# File spec bản cũ, chỉ giữ trên máy
+/Lanternest spec*.md
