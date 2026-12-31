@@ -30,7 +30,8 @@ export function SignUp() {
       })
 
       if (!response.ok) {
-        setError("Chưa gửi được mã. Bạn thử lại nhé.");
+        const problem = await response.json();
+        setError(problem.detail);
         return;
       }
       setEmail(newEmail);
