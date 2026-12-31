@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
@@ -21,4 +22,6 @@ public class UserProfile {
     private String fullName;
     private Instant createdAt = Instant.now();
     private Instant updatedAt = Instant.now();
+    private LocalDate dateOfBirth;
+    private String phone;
 }

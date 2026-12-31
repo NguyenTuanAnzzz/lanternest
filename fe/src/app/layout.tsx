@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -20,7 +21,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: tiện ích trình duyệt có thể thêm class vào thẻ html
     <html lang="vi" className={beVietnamPro.variable} suppressHydrationWarning>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Toaster
+          position="top-center"
+          toastOptions={{
+            style: {
+              fontFamily: "var(--font-be-vietnam-pro), system-ui, sans-serif",
+              fontSize: "16px",
+              color: "var(--color-ink)",
+              borderColor: "var(--color-hairline)",
+              borderRadius: "var(--radius-card)",
+            },
+          }}
+        />
+      </body>
     </html>
   );
 }

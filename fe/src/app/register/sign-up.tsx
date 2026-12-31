@@ -3,14 +3,14 @@ import { useEffect, useState } from "react";
 import { RegisterForm } from "./register-form";
 import { VerifyForm } from "./verify-form";
 import { post } from "@/lib/api";
-
+import { useRouter } from "next/navigation";
 export function SignUp() {
   const [email, setEmail] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  const [verified, setVerified] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(0);
+  const router = useRouter();
   async function handleRegister(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -58,7 +58,7 @@ export function SignUp() {
         setError(problem.detail);
         return;
       }
-      setVerified(true);
+      router.push("/profile");
     } catch {
       setError("Không kết nối được máy chủ. Bạn thử lại sau nhé.");
     } finally {
@@ -92,9 +92,6 @@ export function SignUp() {
     return () => clearTimeout(timer);
   }, [secondsLeft]);
 
-  if (verified) {
-    return <p>Xác minh thành công!</p>;
-  }
   if (email === "") {
     return (
       <RegisterForm
