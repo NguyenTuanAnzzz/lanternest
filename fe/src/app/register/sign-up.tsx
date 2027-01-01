@@ -4,12 +4,14 @@ import { RegisterForm } from "./register-form";
 import { VerifyForm } from "./verify-form";
 import { post } from "@/lib/api";
 import { useRouter } from "next/navigation";
+import { useAuth } from "../contexts/auth-context";  
 export function SignUp() {
   const [email, setEmail] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(0);
+  const { reload } = useAuth(); 
   const router = useRouter();
   async function handleRegister(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,6 +60,7 @@ export function SignUp() {
         setError(problem.detail);
         return;
       }
+      await reload();  
       router.push("/profile");
     } catch {
       setError("Không kết nối được máy chủ. Bạn thử lại sau nhé.");

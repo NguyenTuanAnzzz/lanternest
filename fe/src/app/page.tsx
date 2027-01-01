@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Carousel } from "./carousel";
 import { VietnamMap } from "./vietnam-map";
-
+import { UserMenu } from "./user-menu";
 /* Trang chủ, bản chỉ có phần nhìn. Chữ và nhà mẫu viết thẳng trong trang,
    các thẻ giống nhau để lặp lại, chờ tách thành component. */
 export default function HomePage() {
+
   return (
+
     <div className="relative overflow-x-clip">
       {/* Mảng xanh làm biển cho bản đồ: điện thoại nằm trên cùng, máy tính nằm bên phải */}
       <div
@@ -33,13 +35,7 @@ export default function HomePage() {
             Cho thuê nhà
           </a>
         </nav>
-        {/* TODO(you): đã đăng nhập thì thay nút này bằng tên khách và nút đăng xuất */}
-        <Link
-          href="/login"
-          className="ml-auto inline-flex min-h-11 items-center rounded-full bg-white px-6 font-semibold text-primary-deep hover:bg-primary-tint focus-visible:outline-white active:translate-y-px"
-        >
-          Đăng nhập
-        </Link>
+        <UserMenu/>
       </header>
 
       <main className="relative">
@@ -256,24 +252,24 @@ export default function HomePage() {
                 </tr>
               </thead>
               <tbody>
-              <tr className="border-t border-hairline">
-                <th scope="row" className="py-5 align-top pr-3 font-semibold">Linh hoạt</th>
-                <td className="py-5 align-top pr-3">Từ 24 giờ</td>
-                <td className="py-5 align-top pr-3">Không áp dụng</td>
-                <td className="py-5 align-top">Dưới 24 giờ</td>
-              </tr>
-              <tr className="border-t border-hairline">
-                <th scope="row" className="py-5 align-top pr-3 font-semibold">Vừa</th>
-                <td className="py-5 align-top pr-3">Từ 5 ngày</td>
-                <td className="py-5 align-top pr-3">Từ 24 giờ đến dưới 5 ngày</td>
-                <td className="py-5 align-top">Dưới 24 giờ</td>
-              </tr>
-              <tr className="border-t border-hairline">
-                <th scope="row" className="py-5 align-top pr-3 font-semibold">Nghiêm ngặt</th>
-                <td className="py-5 align-top pr-3">Từ 14 ngày</td>
-                <td className="py-5 align-top pr-3">Từ 7 đến dưới 14 ngày</td>
-                <td className="py-5 align-top">Dưới 7 ngày</td>
-              </tr>
+                <tr className="border-t border-hairline">
+                  <th scope="row" className="py-5 align-top pr-3 font-semibold">Linh hoạt</th>
+                  <td className="py-5 align-top pr-3">Từ 24 giờ</td>
+                  <td className="py-5 align-top pr-3">Không áp dụng</td>
+                  <td className="py-5 align-top">Dưới 24 giờ</td>
+                </tr>
+                <tr className="border-t border-hairline">
+                  <th scope="row" className="py-5 align-top pr-3 font-semibold">Vừa</th>
+                  <td className="py-5 align-top pr-3">Từ 5 ngày</td>
+                  <td className="py-5 align-top pr-3">Từ 24 giờ đến dưới 5 ngày</td>
+                  <td className="py-5 align-top">Dưới 24 giờ</td>
+                </tr>
+                <tr className="border-t border-hairline">
+                  <th scope="row" className="py-5 align-top pr-3 font-semibold">Nghiêm ngặt</th>
+                  <td className="py-5 align-top pr-3">Từ 14 ngày</td>
+                  <td className="py-5 align-top pr-3">Từ 7 đến dưới 14 ngày</td>
+                  <td className="py-5 align-top">Dưới 7 ngày</td>
+                </tr>
               </tbody>
             </table>
             <p className="mt-4 text-sm leading-normal text-ink-muted">

@@ -3,12 +3,14 @@ import { post } from "@/lib/api";
 import { useState } from "react";
 import { LoginForm } from "./login-form";
 import { useRouter } from "next/navigation";
+import { useAuth } from "../contexts/auth-context";
 
 export function SignIn() {
 
     const [error, setError] = useState("");
     const [pending, setPending] = useState(false);
     const router = useRouter();
+    const { reload } = useAuth(); 
 
     async function handleLogin(event: React.SubmitEvent<HTMLFormElement>) {
 
@@ -28,7 +30,7 @@ export function SignIn() {
                 setError(problem.detail);
                 return;
             }
-
+            await reload();
             router.push("/");
         } catch {
             setError("Không kết nối được máy chủ. Bạn thử lại sau nhé.");

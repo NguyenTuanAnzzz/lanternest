@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FieldErrors, Profile, ProfileForm } from "./profile-form";
 import { toast } from "sonner";
+import { useAuth } from "../contexts/auth-context";
 
 export function EditProfile() {
 
@@ -12,7 +13,8 @@ export function EditProfile() {
     const router = useRouter();
     const [profile, setProfile] = useState<Profile | null>(null);
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-    
+    const { reload } = useAuth();
+
     useEffect(() => {
         async function load() {
             try {
@@ -38,7 +40,7 @@ export function EditProfile() {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
         setError("");
-        setFieldErrors({}); 
+        setFieldErrors({});
         setPending(true);
         try {
             const response = await put("/api/users/me/profile", {
@@ -57,7 +59,8 @@ export function EditProfile() {
                 }
                 return;
             }
-            toast.success("Đã lưu hồ sơ"); 
+            toast.success("Đã lưu hồ sơ");
+            await reload();
             router.push("/");
         } catch {
             setError("Không kết nối được máy chủ. Bạn thử lại sau nhé.");
